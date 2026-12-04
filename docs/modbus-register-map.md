@@ -46,7 +46,7 @@ Coils are read/write Boolean values.
 ### Runtime behavior
 
 - `AUTO` is a maintained selection; it is not proof that automatic control is active.
-- The runtime samples START, STOP, FAULT_RESET, and RE-ENABLE once per scan, then clears those request coils. AUTO remains set until the client changes it.
+- The runtime samples START, STOP, and FAULT_RESET once per scan, then clears those request coils. AUTO remains set until the client changes it.
 - STOP sets a controller-owned operator-stop latch. While latched, Manual START and automatic demand cannot run the pump.
 - START clears the operator-stop latch. In Manual, START also establishes manual run demand. In Auto, tank-level hysteresis determines whether automatic demand exists; if the tank is at/below the low-level threshold, the pump may resume after START.
 - STOP has priority over START if both requests are sampled in the same scan. FAULT_RESET does not clear the operator-stop latch.
