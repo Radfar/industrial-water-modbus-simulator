@@ -82,11 +82,6 @@ class CommandProcessorTests(unittest.TestCase):
         state = self.update(ControlCommands(fault_reset_request=True))
         self.assertTrue(state.operator_stop_latched)
         self.assertFalse(state.running)
-    def test_fault_reset_does_not_clear_operator_stop_latch(self):
-        self.update(ControlCommands(stop_request=True))
-        state = self.update(ControlCommands(fault_reset_request=True))
-        self.assertTrue(state.operator_stop_latched)
-        self.assertFalse(state.running)
 
     def test_manual_start_does_not_start_without_permissive(self):
         state = self.update(
